@@ -1,154 +1,231 @@
-/* 🌿 Global styles */
-* {
-  box-sizing: border-box;
+/* ========= App.css - Bluish Finance Theme + Light/Dark Mode ========= */
+
+/* ---------------------- Theme variables ---------------------- */
+:root {
+  --background: linear-gradient(145deg, #e6f0ff, #f4f8fb);
+  --page-bg-color: #f4f8fb;
+  --card-bg: #ffffff;
+  --text-color: #2c3e50;
+  --muted: #6b7280;
+  --primary: #007bff;
+  --secondary: #1e88e5;
+  --income: #00796b;
+  --expense: #d32f2f;
+  --table-hover: #e8f0ff;
+  --shadow: 0 10px 40px rgba(0, 123, 255, 0.08);
+  --glass: rgba(255,255,255,0.6);
 }
 
+/* Dark theme overrides */
+[data-theme="dark"] {
+  --background: linear-gradient(145deg, #071428, #0f1f2b);
+  --page-bg-color: #071428;
+  --card-bg: #0f1a24;
+  --text-color: #e6f7ff;
+  --muted: #9fb7d9;
+  --primary: #5fb3ff;
+  --secondary: #64b5f6;
+  --income: #26a69a;
+  --expense: #ff7b7b;
+  --table-hover: rgba(255,255,255,0.03);
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* Smooth transitions */
+* {
+  box-sizing: border-box;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+/* Body and page */
 body {
-  font-family: "Inter", "Segoe UI", sans-serif;
-  background: linear-gradient(135deg, #eef2f3, #8e9eab);
-  color: #333;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Segoe UI Emoji", sans-serif;
+  background: var(--background);
+  color: var(--text-color);
   margin: 0;
-  padding: 0;
+  padding: 20px 0;
   min-height: 100vh;
 }
 
+/* App container */
 .app-container {
-  max-width: 900px;
-  margin: 50px auto;
-  background: #fff;
+  width: 92%;
+  max-width: 980px;
+  margin: 30px auto;
+  background: var(--card-bg);
   border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-  padding: 40px;
+  box-shadow: var(--shadow);
+  padding: 36px;
   animation: fadeIn 0.6s ease;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* header */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 h1 {
-  text-align: center;
-  color: #1a1a1a;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.7rem;
+  margin: 0;
+  color: var(--primary);
   font-weight: 700;
-  font-size: 2rem;
-  margin-bottom: 30px;
-  letter-spacing: -0.5px;
 }
 
-/* 🧾 Transaction Form */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg);
+}
+
+/* ---------------- Transaction form ---------------- */
 .transaction-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 15px;
-  margin-bottom: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .transaction-form input,
 .transaction-form select {
   padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
+  border-radius: 12px;
+  border: 1px solid rgba(20,40,80,0.06);
   font-size: 0.95rem;
-  transition: all 0.3s ease;
+  background-color: var(--glass);
+  color: var(--text-color);
 }
 
 .transaction-form input:focus,
 .transaction-form select:focus {
-  border-color: #4caf50;
+  border-color: var(--primary);
   outline: none;
-  box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 123, 255, 0.12);
 }
 
 .transaction-form button {
-  background-color: #4caf50;
+  background-color: var(--primary);
   color: white;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
   font-weight: 600;
 }
 
 .transaction-form button:hover {
-  background-color: #43a047;
-  transform: translateY(-1px);
+  background-color: var(--secondary);
+  transform: translateY(-2px);
 }
 
-/* 📋 Transaction Table */
+/* ---------------- Summary Chart ---------------- */
+.summary-chart {
+  margin: 24px 0;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.summary-chart h2 {
+  text-align: center;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ---------------- Transaction list / table ---------------- */
 .transaction-list {
-  margin-top: 25px;
+  margin-top: 10px;
 }
 
 .transaction-list h2 {
-  text-align: center;
+  text-align: left;
   margin-bottom: 10px;
   font-weight: 600;
+  color: var(--text-color);
+}
+
+/* wrapper to enable horizontal scroll on small screens */
+.table-wrap {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
 }
 
 .transaction-list table {
   width: 100%;
   border-collapse: collapse;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  min-width: 700px; /* allows scrolling on narrow screens */
+  box-shadow: 0 2px 12px rgba(0,0,0,0.02);
 }
 
 .transaction-list th,
 .transaction-list td {
-  padding: 12px 15px;
+  padding: 12px 16px;
   text-align: left;
   font-size: 0.95rem;
+  color: var(--text-color);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
 }
 
 .transaction-list thead {
-  background-color: #4caf50;
+  background-color: var(--primary);
   color: white;
+  position: sticky;
+  top: 0;
 }
 
 .transaction-list tbody tr:nth-child(even) {
-  background-color: #f9f9f9;
+  background-color: rgba(255,255,255,0.02);
 }
 
 .transaction-list tbody tr:hover {
-  background-color: #e8f5e9;
+  background-color: var(--table-hover);
 }
 
+/* income / expense styles */
 .income {
-  color: #388e3c;
-  font-weight: 600;
+  color: var(--income);
+  font-weight: 700;
 }
 
 .expense {
-  color: #d32f2f;
-  font-weight: 600;
+  color: var(--expense);
+  font-weight: 700;
 }
 
-/* 📈 Chart */
-.summary-chart {
-  margin: 30px 0;
-  padding: 20px;
-  border-radius: 16px;
-  background-color: #fafafa;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-.summary-chart h2 {
-  text-align: center;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-/* 📤 CSV Export Button */
+/* ---------------- Export button ---------------- */
 .export-btn {
-  background: #2196f3;
+  background: var(--secondary);
   color: white;
   padding: 12px 20px;
   border: none;
@@ -156,11 +233,28 @@ h1 {
   cursor: pointer;
   font-weight: 600;
   display: block;
-  margin: 25px auto;
-  transition: all 0.3s ease;
+  margin: 20px auto 0;
 }
 
 .export-btn:hover {
-  background: #1976d2;
   transform: translateY(-2px);
+}
+
+/* small screen tweaks */
+@media (max-width: 900px) {
+  .app-container { padding: 26px; }
+  h1 { font-size: 1.4rem; }
+}
+
+@media (max-width: 600px) {
+  .app-container { padding: 18px; margin: 16px; }
+  .transaction-form { grid-template-columns: 1fr; }
+  .transaction-list th, .transaction-list td { padding: 10px 8px; font-size: 0.87rem; }
+  .theme-toggle { width: 40px; height: 40px; }
+}
+
+/* simple fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
